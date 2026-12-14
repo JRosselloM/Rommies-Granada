@@ -19,6 +19,12 @@ export function CardStackPreview() {
 
   return (
     <div className="relative mx-auto h-[480px] w-full max-w-sm">
+      <span
+        aria-hidden
+        className="bg-accent font-display text-accent-foreground shadow-accent/30 absolute -top-4 -right-4 z-50 rotate-12 rounded-full px-4 py-2 text-sm font-extrabold shadow-lg"
+      >
+        {t("sticker")}
+      </span>
       {cards.map((card, index) => {
         const isTop = index === 0;
         const offset = index * 14;

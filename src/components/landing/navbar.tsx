@@ -32,10 +32,19 @@ export async function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" render={<Link href="/login" />}>
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            render={<Link href="/login" />}
+          >
             {t("login")}
           </Button>
-          <Button size="sm" render={<Link href="/register" />}>
+          <Button
+            size="sm"
+            nativeButton={false}
+            render={<Link href="/register" />}
+          >
             {t("signup")}
           </Button>
         </div>

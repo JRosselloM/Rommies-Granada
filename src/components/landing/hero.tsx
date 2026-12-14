@@ -30,7 +30,7 @@ export async function Hero() {
             {t("badge")}
           </span>
 
-          <h1 className="mt-6 text-5xl leading-[1.05] font-bold tracking-tight md:text-6xl">
+          <h1 className="mt-6 text-5xl leading-[1.05] font-black tracking-tight md:text-6xl">
             {t("headlineStart")}{" "}
             <span className="from-primary to-accent bg-linear-to-r via-violet-400 bg-clip-text text-transparent">
               {t("headlineHighlight")}
@@ -43,13 +43,20 @@ export async function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <Button size="lg" render={<Link href="/register" />}>
+            <Button
+              size="lg"
+              className="rounded-full px-6"
+              nativeButton={false}
+              render={<Link href="/register" />}
+            >
               {t("ctaPrimary")}
               <ArrowRight className="size-4" />
             </Button>
             <Button
               size="lg"
               variant="outline"
+              className="rounded-full px-6"
+              nativeButton={false}
               render={<a href="#como-funciona" />}
             >
               {t("ctaSecondary")}

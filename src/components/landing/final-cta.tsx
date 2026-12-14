@@ -20,7 +20,11 @@ export async function FinalCta() {
             {t("finalDescription")}
           </p>
           <div className="mt-8">
-            <Button size="lg" render={<Link href="/register" />}>
+            <Button
+              size="lg"
+              nativeButton={false}
+              render={<Link href="/register" />}
+            >
               {t("finalCta")}
             </Button>
           </div>

@@ -22,30 +22,19 @@
       "match": "95% compatible",
       "card1": {
         "name": "Lucía, 21",
-        "tags": [
-          "Madrugadora",
-          "Cocina",
-          "Sin mascotas"
-        ]
+        "tags": ["Madrugadora", "Cocina", "Sin mascotas"]
       },
       "card2": {
         "name": "Mateo, 23",
-        "tags": [
-          "Noctámbulo",
-          "Música",
-          "Fuma fuera"
-        ]
+        "tags": ["Noctámbulo", "Música", "Fuma fuera"]
       },
       "card3": {
         "name": "Sara, 22",
-        "tags": [
-          "Deporte",
-          "Ordenada",
-          "Tranquila"
-        ]
+        "tags": ["Deporte", "Ordenada", "Tranquila"]
       },
       "like": "Like",
-      "pass": "Pasar"
+      "pass": "Pasar",
+      "sticker": "¡Es un match! 🔥"
     },
     "how": {
       "eyebrow": "Cómo funciona",
@@ -301,6 +290,10 @@
       "previewAlt": "Vista previa de tu foto de perfil",
       "rules": "JPG, PNG o WebP · máximo 5 MB"
     }
+  },
+  "theme": {
+    "toLight": "Cambiar a modo claro",
+    "toDark": "Cambiar a modo oscuro"
   },
   "swipe": {
     "emptyTitle": "Por ahora, nada más",
