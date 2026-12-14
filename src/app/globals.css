@@ -1,37 +1,59 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
- * Tema oscuro tecnológico de Roomies Granada.
- * Tokens semánticos: los componentes usan estos nombres, nunca colores fijos.
+ * Tema de Roomies Granada. Por defecto, oscuro. Con la clase "light" en <html>,
+ * se usa el modo claro. Los componentes solo usan tokens semánticos.
  */
 :root {
-  --background: #07060f;
-  --foreground: #f4f4fb;
-  --card: #16142a;
-  --card-foreground: #f4f4fb;
-  --popover: #16142a;
-  --popover-foreground: #f4f4fb;
-  --primary: #8b5cf6;
+  --background: #0c0a1d;
+  --foreground: #f7f5ff;
+  --card: #181533;
+  --card-foreground: #f7f5ff;
+  --popover: #181533;
+  --popover-foreground: #f7f5ff;
+  --primary: #ff4f8b;
   --primary-foreground: #ffffff;
-  --secondary: #1f1c3a;
-  --secondary-foreground: #f4f4fb;
-  --muted: #1f1c3a;
-  --muted-foreground: #9a97b8;
-  --accent: #22d3ee;
-  --accent-foreground: #07060f;
-  --destructive: #fb7185;
-  --border: #2a2748;
-  --input: #2a2748;
-  --ring: #8b5cf6;
-  --like: #34d399;
-  --pass: #fb7185;
-  --radius: 1.25rem;
+  --secondary: #221e45;
+  --secondary-foreground: #f7f5ff;
+  --muted: #221e45;
+  --muted-foreground: #a9a3d9;
+  --accent: #b8ff3d;
+  --accent-foreground: #0c0a1d;
+  --destructive: #ff6b6b;
+  --border: #2e2857;
+  --input: #2e2857;
+  --ring: #ff4f8b;
+  --like: #3ddc97;
+  --pass: #ff6b6b;
+  --highlight: #7b61ff;
+  --radius: 1.5rem;
+  color-scheme: dark;
+}
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.light {
+  --background: #fff6fb;
+  --foreground: #1d1438;
+  --card: #ffffff;
+  --card-foreground: #1d1438;
+  --popover: #ffffff;
+  --popover-foreground: #1d1438;
+  --primary: #ff3d7f;
+  --primary-foreground: #ffffff;
+  --secondary: #f1e9ff;
+  --secondary-foreground: #1d1438;
+  --muted: #f5e8f2;
+  --muted-foreground: #6b6184;
+  --accent: #6d4aff;
+  --accent-foreground: #ffffff;
+  --destructive: #e5484d;
+  --border: #f0d6e6;
+  --input: #f0d6e6;
+  --ring: #ff3d7f;
+  --like: #14a06f;
+  --pass: #e5484d;
+  --highlight: #6d4aff;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -55,24 +77,33 @@
   --color-ring: var(--ring);
   --color-like: var(--like);
   --color-pass: var(--pass);
+  --color-highlight: var(--highlight);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-html {
-  color-scheme: dark;
+  --font-display: var(--font-display-family);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Titulares con más carácter: tipografía redondeada y con peso. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* Respeta la preferencia de movimiento reducido en las animaciones. */
@@ -83,4 +114,18 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Icono y etiqueta del botón de tema: en modo oscuro se muestra la luna (cambiar a claro). */
+.theme-icon-light,
+.theme-label-light {
+  display: none;
+}
+html.light .theme-icon-light,
+html.light .theme-label-light {
+  display: block;
+}
+html.light .theme-icon-dark,
+html.light .theme-label-dark {
+  display: none;
 }

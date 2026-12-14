@@ -66,6 +66,10 @@ export const stepSchemas = {
   dealbreakers: z.object({
     dealbreakers: z.array(z.enum(DEALBREAKERS)).max(5),
   }),
+  // Último paso, obligatorio. La ruta se valida en el servidor contra el usuario.
+  photo: z.object({
+    photoPath: z.string().min(3).max(200),
+  }),
 };
 
 export const STEP_KEYS = Object.keys(stepSchemas) as StepKey[];

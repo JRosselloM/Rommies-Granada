@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { fromColumns } from "@/features/onboarding/schema";
@@ -23,6 +24,7 @@ async function OnboardingContent({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  await connection(); // Depende de la sesión: se renderiza en cada petición.
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("onboarding");
@@ -41,7 +43,9 @@ async function OnboardingContent({
     .maybeSingle();
 
   // Si ya completó el cuestionario, no vuelve a verlo.
-  if (row?.onboarding_completed_at) redirect({ href: "/app", locale });
+  if (row?.onboarding_completed_at && row?.photo_path) {
+    redirect({ href: "/app", locale });
+  }
 
   const initial = row ? fromColumns(row as Record<string, unknown>) : {};
 

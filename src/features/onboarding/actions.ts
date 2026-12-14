@@ -33,6 +33,16 @@ export async function saveStepAction(
   } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: "unauthorized" };
 
+  // La foto debe estar dentro de la carpeta del propio usuario.
+  if (
+    step === "photo" &&
+    !String((parsed.data as { photoPath: string }).photoPath).startsWith(
+      `${user.id}/`,
+    )
+  ) {
+    return { ok: false, error: "photo_invalid" };
+  }
+
   const { error } = await supabase.from("profiles").upsert(
     {
       id: user.id,

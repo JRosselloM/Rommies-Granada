@@ -162,9 +162,9 @@
     }
   },
   "app": {
-    "welcome": "Hola, {name}",
-    "signOut": "Cerrar sesión",
-    "placeholder": "Aquí aparecerán tus compañeros compatibles (Fase 5)."
+    "hello": "Hola, {name}",
+    "title": "Descubre",
+    "signOut": "Salir"
   },
   "onboarding": {
     "progress": "Pregunta {current} de {total}",
@@ -215,6 +215,10 @@
       "dealbreakers": {
         "title": "¿Qué no aceptarías en un piso?",
         "hint": "Opcional. Hasta 5 puntos que te importan mucho."
+      },
+      "photo": {
+        "title": "Tu foto de perfil",
+        "hint": "Es obligatoria. Usa una foto tuya, reconocible y de cara."
       }
     },
     "options": {
@@ -281,8 +285,44 @@
       "save_failed": "No hemos podido guardar tu respuesta. Inténtalo de nuevo.",
       "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
       "invalid_step": "Paso no válido.",
-      "incomplete": "Faltan respuestas por completar."
+      "incomplete": "Faltan respuestas por completar.",
+      "photo_invalid": "La foto no pertenece a tu cuenta. Vuelve a subirla.",
+      "photo_type": "Formato no válido. Usa JPG, PNG o WebP.",
+      "photo_size": "La foto supera los 5 MB. Elige una más pequeña.",
+      "photo_upload_failed": "No hemos podido subir la foto. Inténtalo de nuevo."
     },
-    "title": "Conócete · Paso a paso"
+    "title": "Conócete · Paso a paso",
+    "lastStep": "Último paso: tu foto",
+    "photo": {
+      "empty": "Aún no has subido ninguna foto",
+      "uploaded": "Foto subida. Puedes cambiarla antes de terminar.",
+      "uploading": "Subiendo…",
+      "choose": "Elegir foto",
+      "previewAlt": "Vista previa de tu foto de perfil",
+      "rules": "JPG, PNG o WebP · máximo 5 MB"
+    }
+  },
+  "swipe": {
+    "emptyTitle": "Por ahora, nada más",
+    "emptyHint": "Has visto a todos los compañeros compatibles. Vuelve más tarde.",
+    "like": "Me gusta",
+    "pass": "Pasar",
+    "keyboardHint": "También puedes usar las flechas ← →",
+    "likeStamp": "LIKE",
+    "passStamp": "NOPE",
+    "photoAlt": "Foto de {name}",
+    "anonymous": "Estudiante",
+    "score": "{score}% compatible",
+    "zoneLabel": "Zona: {zone}",
+    "match": {
+      "title": "¡Es un match!",
+      "description": "Tú y {name} os gustáis. Ya podéis hablar de vuestro piso.",
+      "close": "Seguir explorando"
+    },
+    "errors": {
+      "swipe_failed": "No hemos podido guardar tu elección. Inténtalo de nuevo.",
+      "swipe_invalid": "Esta acción no es válida.",
+      "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión."
+    }
   }
 }
