@@ -1,0 +1,83 @@
+{
+  "common": {
+    "appName": "Roomies Granada",
+    "landingDescription": "Encuentra compañeros de piso compatibles en Granada. Verificado para estudiantes.",
+    "loading": "Cargando..."
+  },
+  "nav": {
+    "howItWorks": "Cómo funciona",
+    "features": "Ventajas",
+    "login": "Iniciar sesión",
+    "signup": "Crear cuenta"
+  },
+  "landing": {
+    "badge": "Piloto en Granada · Solo estudiantes",
+    "headlineStart": "Encuentra a tu",
+    "headlineHighlight": "compañero de piso",
+    "headlineEnd": "ideal",
+    "subheadline": "Desliza, conecta y comparte piso con estudiantes que encajan contigo en hábitos, horarios e intereses.",
+    "ctaPrimary": "Empezar ahora",
+    "ctaSecondary": "Cómo funciona",
+    "mockup": {
+      "match": "95% compatible",
+      "card1": {
+        "name": "Lucía, 21",
+        "tags": ["Madrugadora", "Cocina", "Sin mascotas"]
+      },
+      "card2": {
+        "name": "Mateo, 23",
+        "tags": ["Noctámbulo", "Música", "Fuma fuera"]
+      },
+      "card3": {
+        "name": "Sara, 22",
+        "tags": ["Deporte", "Ordenada", "Tranquila"]
+      },
+      "like": "Like",
+      "pass": "Pasar"
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "Del registro al match en tres pasos",
+      "steps": [
+        {
+          "title": "Crea tu cuenta",
+          "description": "Regístrate con tu correo universitario para garantizar que todos son estudiantes."
+        },
+        {
+          "title": "Cuéntanos cómo vives",
+          "description": "Diez preguntas breves sobre tu presupuesto, horarios, limpieza e intereses."
+        },
+        {
+          "title": "Desliza y haz match",
+          "description": "Revisa perfiles compatibles, dale like a los que te encajen y conecta cuando sea mutuo."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Ventajas",
+      "title": "Compatibilidad real, no solo fotos",
+      "items": [
+        {
+          "title": "Compatibilidad inteligente",
+          "description": "Puntuamos hábitos, horarios, presupuesto y zona para mostrarte a quien de verdad encaja."
+        },
+        {
+          "title": "Solo estudiantes",
+          "description": "Verificación con correo universitario para convivir con gente de tu mismo entorno."
+        },
+        {
+          "title": "Pensado para Granada",
+          "description": "Zonas, presupuestos y fechas de mudanza de la ciudad, desde el primer día."
+        }
+      ]
+    },
+    "finalTitle": "¿Listo para encontrar tu piso?",
+    "finalDescription": "Únete al piloto de Granada y conoce a tus futuros compañeros antes de firmar nada.",
+    "finalCta": "Crear mi cuenta"
+  },
+  "footer": {
+    "rights": "Roomies Granada. Proyecto piloto.",
+    "privacy": "Privacidad",
+    "terms": "Condiciones"
+  }
+}
