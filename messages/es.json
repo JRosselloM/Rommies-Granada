@@ -22,15 +22,27 @@
       "match": "95% compatible",
       "card1": {
         "name": "Lucía, 21",
-        "tags": ["Madrugadora", "Cocina", "Sin mascotas"]
+        "tags": [
+          "Madrugadora",
+          "Cocina",
+          "Sin mascotas"
+        ]
       },
       "card2": {
         "name": "Mateo, 23",
-        "tags": ["Noctámbulo", "Música", "Fuma fuera"]
+        "tags": [
+          "Noctámbulo",
+          "Música",
+          "Fuma fuera"
+        ]
       },
       "card3": {
         "name": "Sara, 22",
-        "tags": ["Deporte", "Ordenada", "Tranquila"]
+        "tags": [
+          "Deporte",
+          "Ordenada",
+          "Tranquila"
+        ]
       },
       "like": "Like",
       "pass": "Pasar"
@@ -79,5 +91,198 @@
     "rights": "Roomies Granada. Proyecto piloto.",
     "privacy": "Privacidad",
     "terms": "Condiciones"
+  },
+  "auth": {
+    "fields": {
+      "email": "Correo",
+      "universityEmail": "Correo universitario",
+      "password": "Contraseña",
+      "newPassword": "Nueva contraseña",
+      "name": "Nombre"
+    },
+    "login": {
+      "title": "Bienvenido de nuevo",
+      "subtitle": "Inicia sesión para encontrar a tus compañeros.",
+      "submit": "Iniciar sesión",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "noAccount": "Crear cuenta"
+    },
+    "register": {
+      "title": "Crea tu cuenta",
+      "subtitle": "Solo para estudiantes con correo universitario.",
+      "submit": "Crear cuenta",
+      "emailHint": "Usa tu correo de la universidad. Te enviaremos un enlace para confirmarlo.",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "login": "Inicia sesión"
+    },
+    "forgot": {
+      "title": "Recupera tu contraseña",
+      "subtitle": "Te enviaremos un enlace para crear una nueva.",
+      "submit": "Enviar enlace",
+      "back": "Volver a iniciar sesión"
+    },
+    "reset": {
+      "title": "Crea una nueva contraseña",
+      "subtitle": "Elige una contraseña de al menos 8 caracteres.",
+      "submit": "Guardar contraseña"
+    },
+    "errors": {
+      "generic": "Ha ocurrido un error. Inténtalo de nuevo.",
+      "invalid_input": "Revisa los datos del formulario.",
+      "invalid_email": "Introduce un correo válido.",
+      "not_university_email": "Usa un correo de una universidad de Granada (por ejemplo, @correo.ugr.es).",
+      "password_required": "Introduce tu contraseña.",
+      "password_too_short": "La contraseña debe tener al menos 8 caracteres.",
+      "password_too_long": "La contraseña no puede superar 72 caracteres.",
+      "name_required": "Introduce tu nombre (mínimo 2 letras).",
+      "name_too_long": "El nombre es demasiado largo.",
+      "invalid_credentials": "Correo o contraseña incorrectos.",
+      "signup_failed": "No hemos podido crear la cuenta. Inténtalo más tarde.",
+      "reset_failed": "No hemos podido cambiar la contraseña. Pide un enlace nuevo.",
+      "auth_callback": "El enlace ha caducado o no es válido. Pide uno nuevo.",
+      "rate_limited_email": "Supabase ha superado el límite de emails por hora. Espera un rato o configura un SMTP propio (README, paso 4).",
+      "rate_limited": "Demasiados intentos seguidos. Espera unos minutos y vuelve a intentarlo.",
+      "email_rejected": "Supabase no acepta esa dirección de correo. Revisa que esté bien escrita.",
+      "email_not_authorized": "Supabase solo envía emails a direcciones autorizadas (modo de prueba sin SMTP propio). Configura un SMTP (README, paso 4).",
+      "email_provider_disabled": "El registro por email está desactivado en Supabase. Actívalo en Authentication → Sign In / Providers → Email.",
+      "email_not_confirmed": "Debes confirmar tu correo antes de entrar. Revisa tu bandeja de entrada.",
+      "password_weak": "Supabase considera la contraseña demasiado débil. Usa más caracteres, mezclando letras y números.",
+      "user_exists": "Ya existe una cuenta con ese correo.",
+      "signup_disabled": "El registro de nuevos usuarios está desactivado en Supabase (Authentication → Sign In / Providers).",
+      "email_send_failed": "Supabase no ha podido enviar el email de confirmación. Revisa la configuración SMTP (README, paso 4) y Logs → Auth.",
+      "validation_failed": "Supabase ha rechazado los datos enviados. Revisa el formulario.",
+      "captcha_failed": "La verificación anti-bots ha fallado. Inténtalo de nuevo.",
+      "unknown": "No hemos podido completar la acción. Código de error: {detail}. Revisa Logs → Auth en Supabase y la terminal."
+    },
+    "success": {
+      "generic": "Hecho.",
+      "check_email": "Te hemos enviado un correo para confirmar tu cuenta. Revisa tu bandeja de entrada.",
+      "signed_in": "Cuenta creada. Entrando…",
+      "reset_sent": "Si el correo está registrado, recibirás un enlace para cambiar la contraseña."
+    }
+  },
+  "app": {
+    "welcome": "Hola, {name}",
+    "signOut": "Cerrar sesión",
+    "placeholder": "Aquí aparecerán tus compañeros compatibles (Fase 5)."
+  },
+  "onboarding": {
+    "progress": "Pregunta {current} de {total}",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "back": "Atrás",
+    "labels": {
+      "min": "Mínimo",
+      "max": "Máximo"
+    },
+    "questions": {
+      "budget": {
+        "title": "¿Cuál es tu presupuesto mensual?",
+        "hint": "Gastos incluidos (alquiler y suministros) entre 100 € y 1.500 €."
+      },
+      "zone": {
+        "title": "¿En qué zona de Granada quieres vivir?",
+        "hint": "Elige la zona que más te interesa."
+      },
+      "moveInDate": {
+        "title": "¿Cuándo quieres mudarte?",
+        "hint": "Así buscaremos compañeros con fechas parecidas."
+      },
+      "schedule": {
+        "title": "¿Cómo son tus horarios?",
+        "hint": "Afecta mucho a la convivencia."
+      },
+      "tidiness": {
+        "title": "¿Cuál es tu nivel de orden y limpieza?",
+        "hint": "Desliza de 1 (poco) a 5 (muy ordenado/a)."
+      },
+      "smoking": {
+        "title": "¿Fumas?",
+        "hint": "Importante para acordar normas de la casa."
+      },
+      "socialStyle": {
+        "title": "¿Cómo te gusta convivir?",
+        "hint": "Piensa en tu día a día en casa."
+      },
+      "pets": {
+        "title": "¿Qué opinas de las mascotas?",
+        "hint": "Dinos si tienes una o si te afecta convivir con ellas."
+      },
+      "interests": {
+        "title": "¿Qué te gusta hacer?",
+        "hint": "Elige entre 1 y 10 intereses."
+      },
+      "dealbreakers": {
+        "title": "¿Qué no aceptarías en un piso?",
+        "hint": "Opcional. Hasta 5 puntos que te importan mucho."
+      }
+    },
+    "options": {
+      "zone": {
+        "centro": "Centro",
+        "albaicin": "Albaicín",
+        "realejo": "Realejo",
+        "zaidin": "Zaidín",
+        "chana": "Chana",
+        "ronda": "Ronda",
+        "cartuja": "Cartuja",
+        "otra": "Otra zona"
+      },
+      "schedule": {
+        "early": "Madrugador/a",
+        "night": "Noctámbulo/a",
+        "flexible": "Depende del día"
+      },
+      "tidiness": {
+        "low": "Poco ordenado/a",
+        "high": "Muy ordenado/a"
+      },
+      "smoking": {
+        "no": "No fumo",
+        "outside": "Solo fuera de casa",
+        "yes": "Sí, fumo"
+      },
+      "socialStyle": {
+        "quiet": "Tranquila/o, en casa",
+        "mixed": "Mixta",
+        "social": "Social, con visitas"
+      },
+      "pets": {
+        "no": "No tengo y no quiero",
+        "ok": "Me da igual",
+        "have": "Tengo mascota"
+      },
+      "interests": {
+        "musica": "Música",
+        "deporte": "Deporte",
+        "cocina": "Cocina",
+        "cine": "Cine",
+        "videojuegos": "Videojuegos",
+        "lectura": "Lectura",
+        "viajes": "Viajes",
+        "arte": "Arte",
+        "fiesta": "Fiesta",
+        "naturaleza": "Naturaleza"
+      },
+      "dealbreakers": {
+        "fumar_dentro": "Fumar dentro",
+        "mascotas": "Mascotas",
+        "fiestas_entre_semana": "Fiestas entre semana",
+        "visitas_frecuentes": "Visitas frecuentes",
+        "ruido_nocturno": "Ruido nocturno"
+      }
+    },
+    "errors": {
+      "invalid_input": "Revisa tu respuesta antes de continuar.",
+      "budget_order": "El mínimo no puede ser mayor que el máximo.",
+      "date_invalid": "Introduce una fecha válida.",
+      "date_past": "La fecha de mudanza no puede ser anterior a hoy.",
+      "interests_min": "Elige al menos un interés.",
+      "save_failed": "No hemos podido guardar tu respuesta. Inténtalo de nuevo.",
+      "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+      "invalid_step": "Paso no válido.",
+      "incomplete": "Faltan respuestas por completar."
+    },
+    "title": "Conócete · Paso a paso"
   }
 }
