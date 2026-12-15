@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
@@ -17,7 +18,13 @@ export async function Footer() {
             {t("terms")}
           </Link>
         </div>
-        <span className="sr-only">{tc("appName")}</span>
+        <Image
+          src="/logo.png"
+          alt={tc("appName")}
+          width={24}
+          height={24}
+          className="size-6 rounded-md"
+        />
       </div>
     </footer>
   );

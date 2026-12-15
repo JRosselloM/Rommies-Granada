@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Roomies Granada",
+    "appName": "RoomieMatch",
     "landingDescription": "Encuentra compañeros de piso compatibles en Granada. Verificado para estudiantes.",
     "loading": "Cargando..."
   },
@@ -77,17 +77,18 @@
     "finalCta": "Crear mi cuenta"
   },
   "footer": {
-    "rights": "Roomies Granada. Proyecto piloto.",
+    "rights": "RoomieMatch. Proyecto piloto.",
     "privacy": "Privacidad",
     "terms": "Condiciones"
   },
   "auth": {
     "fields": {
-      "email": "Correo",
+      "email": "Correo electrónico",
       "universityEmail": "Correo universitario",
       "password": "Contraseña",
       "newPassword": "Nueva contraseña",
-      "name": "Nombre"
+      "name": "Nombre",
+      "role": "Vas a usar RoomieMatch como"
     },
     "login": {
       "title": "Bienvenido de nuevo",
@@ -100,7 +101,7 @@
       "title": "Crea tu cuenta",
       "subtitle": "Solo para estudiantes con correo universitario.",
       "submit": "Crear cuenta",
-      "emailHint": "Usa tu correo de la universidad. Te enviaremos un enlace para confirmarlo.",
+      "emailHint": "Estudiantes: usa tu correo de la UGR (@ugr.es o @correo.ugr.es). Propietarios: cualquier correo.",
       "haveAccount": "¿Ya tienes cuenta?",
       "login": "Inicia sesión"
     },
@@ -119,7 +120,7 @@
       "generic": "Ha ocurrido un error. Inténtalo de nuevo.",
       "invalid_input": "Revisa los datos del formulario.",
       "invalid_email": "Introduce un correo válido.",
-      "not_university_email": "Usa un correo de una universidad de Granada (por ejemplo, @correo.ugr.es).",
+      "not_university_email": "Los estudiantes deben usar un correo de la UGR (@ugr.es o @correo.ugr.es). Si publicas pisos, elige la opción Propietario.",
       "password_required": "Introduce tu contraseña.",
       "password_too_short": "La contraseña debe tener al menos 8 caracteres.",
       "password_too_long": "La contraseña no puede superar 72 caracteres.",
@@ -141,13 +142,20 @@
       "email_send_failed": "Supabase no ha podido enviar el email de confirmación. Revisa la configuración SMTP (README, paso 4) y Logs → Auth.",
       "validation_failed": "Supabase ha rechazado los datos enviados. Revisa el formulario.",
       "captcha_failed": "La verificación anti-bots ha fallado. Inténtalo de nuevo.",
-      "unknown": "No hemos podido completar la acción. Código de error: {detail}. Revisa Logs → Auth en Supabase y la terminal."
+      "unknown": "No hemos podido completar la acción. Código de error: {detail}. Revisa Logs → Auth en Supabase y la terminal.",
+      "role_required": "Elige si eres estudiante o propietario."
     },
     "success": {
       "generic": "Hecho.",
       "check_email": "Te hemos enviado un correo para confirmar tu cuenta. Revisa tu bandeja de entrada.",
       "signed_in": "Cuenta creada. Entrando…",
       "reset_sent": "Si el correo está registrado, recibirás un enlace para cambiar la contraseña."
+    },
+    "roles": {
+      "student": "Estudiante",
+      "studentHint": "Busco piso o compañeros de piso.",
+      "owner": "Propietario",
+      "ownerHint": "Quiero publicar un piso para estudiantes."
     }
   },
   "app": {
@@ -332,7 +340,8 @@
     "discover": "Descubre",
     "matches": "Matches",
     "profile": "Perfil",
-    "signOut": "Salir"
+    "signOut": "Salir",
+    "pisos": "Pisos"
   },
   "matches": {
     "title": "Tus matches",
@@ -420,5 +429,141 @@
     "anyScore": "Cualquiera",
     "scoreOption": "{score}% o más",
     "apply": "Aplicar"
+  },
+  "owner": {
+    "navLabel": "Navegación de propietarios",
+    "myListings": "Mis pisos",
+    "signOut": "Salir",
+    "title": "Mis pisos",
+    "subtitle": "Publica pisos para estudiantes y gestiona su disponibilidad.",
+    "newListing": "Publicar un piso",
+    "editListing": "Editar piso",
+    "empty": "Todavía no has publicado ningún piso.",
+    "untitled": "Piso sin título",
+    "noPrice": "Sin precio",
+    "status": {
+      "draft": "Borrador",
+      "published": "Publicado",
+      "paused": "Pausado"
+    }
+  },
+  "listing": {
+    "progressLabel": "Pasos del piso",
+    "steps": {
+      "location": "Ubicación y precio",
+      "rooms": "Habitaciones y baños",
+      "common": "Zonas comunes",
+      "conditions": "Condiciones",
+      "photos": "Fotos y publicación"
+    },
+    "fields": {
+      "title": "Título del anuncio",
+      "titleHint": "Por ejemplo: Piso luminoso en Realejo con terraza.",
+      "zone": "Zona",
+      "chooseZone": "Elige una zona",
+      "address": "Dirección",
+      "addressHint": "Solo la verás tú. Los estudiantes no ven la dirección exacta.",
+      "monthlyPrice": "Precio mensual por habitación (€)",
+      "depositMonths": "Fianza",
+      "billsIncluded": "Los gastos (luz, agua, internet) van incluidos",
+      "roomsTotal": "Habitaciones en total",
+      "roomsAvailable": "Habitaciones libres",
+      "roomsAvailableHint": "Las que se pueden alquilar ahora.",
+      "bathrooms": "Baños",
+      "commonAreas": "Zonas comunes",
+      "furnished": "Piso amueblado",
+      "availableFrom": "Disponible desde",
+      "minStayMonths": "Estancia mínima (meses)",
+      "smokingAllowed": "Se puede fumar en el piso",
+      "petsAllowed": "Se admiten mascotas",
+      "description": "Descripción",
+      "descriptionHint": "Cuenta cómo es el piso y cómo es la convivencia. Máximo 1000 caracteres.",
+      "photosHint": "Sube entre 1 y {max} fotos. La primera es la portada."
+    },
+    "deposit": {
+      "0": "Sin fianza",
+      "1": "1 mes",
+      "2": "2 meses",
+      "3": "3 meses"
+    },
+    "areas": {
+      "cocina": "Cocina",
+      "salon": "Salón",
+      "terraza": "Terraza",
+      "balcon": "Balcón",
+      "lavadora": "Lavadora",
+      "aire_acondicionado": "Aire acondicionado",
+      "calefaccion": "Calefacción",
+      "trastero": "Trastero",
+      "ascensor": "Ascensor",
+      "bici": "Espacio para bicis"
+    },
+    "buttons": {
+      "back": "Atrás",
+      "next": "Siguiente",
+      "saving": "Guardando…",
+      "publish": "Publicar piso",
+      "saveDraft": "Guardar borrador y salir",
+      "remove": "Quitar",
+      "pause": "Pausar anuncio",
+      "reactivate": "Publicar de nuevo",
+      "delete": "Borrar piso"
+    },
+    "confirmDelete": "¿Borrar este piso? Se eliminarán también sus fotos.",
+    "photoAlt": "Foto del piso",
+    "photoCount": "{count} de {max} fotos",
+    "photosNeedSave": "Completa el paso de ubicación antes de subir fotos.",
+    "uploading": "Subiendo fotos…",
+    "errors": {
+      "listing_failed": "No hemos podido guardar el piso. Inténtalo de nuevo.",
+      "listing_invalid": "Este piso no es válido.",
+      "listing_incomplete": "Falta completar el paso «{step}» antes de publicar.",
+      "forbidden": "Solo los propietarios pueden publicar pisos.",
+      "title_short": "El título debe tener al menos 5 caracteres.",
+      "title_long": "El título es demasiado largo.",
+      "zone_required": "Elige una zona.",
+      "address_short": "Escribe una dirección completa.",
+      "address_long": "La dirección es demasiado larga.",
+      "price_required": "Indica el precio mensual.",
+      "price_invalid": "El precio debe estar entre 50 y 3000 €.",
+      "rooms_invalid": "Indica un número de habitaciones entre 1 y 12.",
+      "rooms_available_too_many": "Las habitaciones libres no pueden superar el total.",
+      "bathrooms_invalid": "Indica un número de baños entre 1 y 6.",
+      "date_required": "Indica desde cuándo está disponible.",
+      "stay_invalid": "La estancia mínima debe estar entre 1 y 24 meses.",
+      "description_long": "La descripción es demasiado larga.",
+      "photo_type": "Solo se admiten JPG, PNG o WebP.",
+      "photo_size": "Cada foto debe pesar menos de 5 MB.",
+      "photo_limit": "Has alcanzado el máximo de fotos.",
+      "photo_invalid": "La foto no es válida.",
+      "photo_upload_failed": "No se ha podido subir la foto. Inténtalo de nuevo."
+    }
+  },
+  "pisos": {
+    "title": "Pisos para estudiantes",
+    "subtitle": "Pisos publicados por propietarios en Granada.",
+    "empty": "Todavía no hay pisos publicados.",
+    "price": "{price} €/mes",
+    "roomsFree": "{count} hab. libres",
+    "back": "Volver a pisos",
+    "yes": "Sí",
+    "no": "No",
+    "minStay": "{count} meses",
+    "commonAreas": "Zonas comunes",
+    "about": "Sobre el piso",
+    "addressNote": "La dirección exacta no se muestra en la app.",
+    "facts": {
+      "price": "Precio",
+      "deposit": "Fianza",
+      "bills": "Gastos incluidos",
+      "rooms": "Habitaciones libres",
+      "roomsTotal": "Habitaciones en total",
+      "bathrooms": "Baños",
+      "furnished": "Amueblado",
+      "availableFrom": "Disponible desde",
+      "minStay": "Estancia mínima",
+      "smoking": "Se puede fumar",
+      "pets": "Mascotas"
+    }
   }
 }

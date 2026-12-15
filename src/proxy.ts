@@ -16,6 +16,8 @@ const PROTECTED_PREFIXES = [
   "/onboarding",
   "/reset-password",
   "/admin",
+  "/owner",
+  "/pisos",
 ];
 
 function stripLocale(pathname: string) {

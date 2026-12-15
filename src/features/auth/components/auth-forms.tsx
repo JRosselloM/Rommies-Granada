@@ -130,11 +130,47 @@ export function RegisterForm({ locale }: { locale: string }) {
   return (
     <form action={formAction} className="flex flex-col gap-5">
       <input type="hidden" name="locale" value={locale} />
+      <fieldset className="flex flex-col gap-2 text-sm">
+        <legend className="text-muted-foreground mb-2">
+          {t("fields.role")}
+        </legend>
+        <label className="border-border hover:border-primary/50 has-[:checked]:border-primary flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3">
+          <input
+            type="radio"
+            name="role"
+            value="student"
+            defaultChecked
+            required
+            className="accent-primary mt-1"
+          />
+          <span>
+            <span className="block font-semibold">{t("roles.student")}</span>
+            <span className="text-muted-foreground text-xs">
+              {t("roles.studentHint")}
+            </span>
+          </span>
+        </label>
+        <label className="border-border hover:border-primary/50 has-[:checked]:border-primary flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3">
+          <input
+            type="radio"
+            name="role"
+            value="owner"
+            required
+            className="accent-primary mt-1"
+          />
+          <span>
+            <span className="block font-semibold">{t("roles.owner")}</span>
+            <span className="text-muted-foreground text-xs">
+              {t("roles.ownerHint")}
+            </span>
+          </span>
+        </label>
+      </fieldset>
       <Field name="name" label={t("fields.name")} autoComplete="given-name" />
       <Field
         name="email"
         type="email"
-        label={t("fields.universityEmail")}
+        label={t("fields.email")}
         autoComplete="email"
       />
       <p className="text-muted-foreground -mt-3 text-xs">
@@ -168,7 +204,7 @@ export function ForgotPasswordForm({ locale }: { locale: string }) {
       <Field
         name="email"
         type="email"
-        label={t("fields.universityEmail")}
+        label={t("fields.email")}
         autoComplete="email"
       />
       <FormMessage state={state} namespace="auth" />
