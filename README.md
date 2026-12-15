@@ -168,3 +168,47 @@ Solo se aceptan los dominios definidos en `src/features/auth/university-email.ts
 > **Nota de seguridad:** la validación de dominio se hace en el servidor (server actions).
 > Una petición directa a la API de Supabase podría saltársela. Se cerrará con un hook
 > de Supabase que valide el correo antes de crear la cuenta (pendiente).
+
+## Usuarios de prueba
+
+El script `scripts/seed-test-users.mjs` crea usuarios con perfil completo y foto para probar
+el feed y los matches. Son cuentas de desarrollo: no las uses en el piloto real.
+
+```bash
+node scripts/seed-test-users.mjs 20   # crea 20 usuarios (prueba.seed01@ugr.es … prueba.seed20@ugr.es)
+```
+
+- Contraseña: la definida en el script (`RoomiesTest-2026!`).
+- Las fotos son degradados generados por código, no personas reales.
+- Se pueden ejecutar varias veces: las cuentas existentes se reutilizan.
+
+**Borrar los usuarios de prueba.** En **SQL Editor**:
+
+```sql
+delete from auth.users where email like 'prueba.seed%@ugr.es';
+```
+
+Esto borra también sus perfiles, swipes y matches (por las restricciones de clave ajena).
+Sus fotos quedan en el bucket `profile-photos`; bórralas desde **Storage** si quieres dejar el
+proyecto limpio.
+
+## Panel de administración
+
+La revisión de reportes está en `/es/admin`. Solo ven la página los administradores; para los
+demás responde 404.
+
+**Dar acceso a alguien.** En **Authentication → Users** copia el UID de la cuenta y ejecuta en
+**SQL Editor**:
+
+```sql
+insert into public.admins (user_id) values ('<UID-copiado>');
+```
+
+**Quitar el acceso:**
+
+```sql
+delete from public.admins where user_id = '<UID>';
+```
+
+En el panel puedes **retirar una foto** (la borra del bucket y la persona tendrá que subir otra
+para volver a la app) o **descartar los reportes** abiertos contra una persona.

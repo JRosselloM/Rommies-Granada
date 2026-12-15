@@ -105,3 +105,42 @@ describe("compareProfiles: puntuación", () => {
     expect(compareProfiles(base, b)).toEqual(compareProfiles(b, base));
   });
 });
+
+describe("compareProfiles: razones", () => {
+  it("incluye los intereses en común", () => {
+    const r = compareProfiles(
+      base,
+      other({ interests: ["musica", "deporte"] }),
+    );
+    expect(r.reasons).toContainEqual({ type: "interests", shared: ["musica"] });
+  });
+
+  it("no incluye razones si los perfiles no coinciden en nada", () => {
+    const r = compareProfiles(
+      base,
+      other({
+        interests: ["deporte"],
+        schedule: "night",
+        socialStyle: "social",
+        tidiness: 1,
+        zone: "ronda",
+        pets: "ok",
+        budgetMin: 440,
+        budgetMax: 700,
+      }),
+    );
+    expect(r.reasons.map((x) => x.type)).not.toContain("schedule");
+    expect(r.reasons.map((x) => x.type)).not.toContain("zone");
+  });
+
+  it("no marca horario compartido si alguno es flexible", () => {
+    const r = compareProfiles(base, other({ schedule: "flexible" }));
+    expect(r.reasons.map((x) => x.type)).not.toContain("schedule");
+  });
+
+  it("devuelve las razones vacías si no son compatibles", () => {
+    expect(compareProfiles(base, other({ smoking: "yes" })).reasons).toEqual(
+      [],
+    );
+  });
+});

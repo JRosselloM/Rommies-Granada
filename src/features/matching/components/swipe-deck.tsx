@@ -5,6 +5,7 @@ import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Heart, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SafetyMenu } from "@/features/safety/components/safety-menu";
 import { swipeAction } from "../actions";
 import type { FeedItem } from "../feed";
 
@@ -73,6 +74,7 @@ export function SwipeDeck({ items }: { items: FeedItem[] }) {
             item={top}
             forced={forced}
             onSwiped={(dir) => handleSwiped(top, dir)}
+            onRemoved={() => setQueue((q) => q.filter((c) => c.id !== top.id))}
           />
         )}
       </div>
@@ -118,10 +120,12 @@ function SwipeCard({
   item,
   forced,
   onSwiped,
+  onRemoved,
 }: {
   item: FeedItem;
   forced: Direction | null;
   onSwiped: (dir: Direction) => void;
+  onRemoved: () => void;
 }) {
   const t = useTranslations("swipe");
   const tInterests = useTranslations("onboarding.options.interests");
@@ -172,6 +176,14 @@ function SwipeCard({
       onDragEnd={handleDragEnd}
       className="border-border bg-card shadow-primary/20 absolute inset-0 cursor-grab touch-pan-y overflow-hidden rounded-[2rem] border shadow-2xl active:cursor-grabbing"
     >
+      <div className="absolute top-4 right-4 z-20">
+        <SafetyMenu
+          targetId={item.id}
+          targetName={item.fullName}
+          onRemoved={onRemoved}
+        />
+      </div>
+
       {item.photoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- enlace firmado de Supabase
         <img
@@ -190,13 +202,13 @@ function SwipeCard({
 
       <motion.span
         style={{ opacity: likeOpacity }}
-        className="border-like font-display text-like absolute top-8 left-6 -rotate-12 rounded-xl border-4 px-4 py-1 text-3xl font-black"
+        className="border-like font-display text-like absolute top-24 left-6 -rotate-12 rounded-xl border-4 px-4 py-1 text-3xl font-black"
       >
         {t("likeStamp")}
       </motion.span>
       <motion.span
         style={{ opacity: passOpacity }}
-        className="border-pass font-display text-pass absolute top-8 right-6 rotate-12 rounded-xl border-4 px-4 py-1 text-3xl font-black"
+        className="border-pass font-display text-pass absolute top-24 right-6 rotate-12 rounded-xl border-4 px-4 py-1 text-3xl font-black"
       >
         {t("passStamp")}
       </motion.span>
@@ -211,6 +223,28 @@ function SwipeCard({
         <p className="text-sm text-white/80">
           {t("zoneLabel", { zone: item.zone })}
         </p>
+        {item.reasons.length > 0 && (
+          <div className="mt-3">
+            <p className="text-accent mb-1 text-xs font-extrabold tracking-wider uppercase">
+              {t("whyTitle")}
+            </p>
+            <ul className="flex flex-col gap-1 text-sm">
+              {item.reasons.slice(0, 3).map((r, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span
+                    aria-hidden
+                    className="bg-accent size-1.5 rounded-full"
+                  />
+                  {r.type === "interests"
+                    ? t("reasons.interests", {
+                        items: r.shared.map((x) => tInterests(x)).join(", "),
+                      })
+                    : t(`reasons.${r.type}`)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="mt-3 flex flex-wrap gap-2">
           {item.interests.map((interest) => (
             <span

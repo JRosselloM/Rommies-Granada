@@ -15,10 +15,40 @@ export type MatchProfile = {
   dealbreakers: string[];
 };
 
+/** Razones concretas por las que dos perfiles encajan. Se muestran en la carta. */
+export type MatchReason =
+  | { type: "interests"; shared: string[] }
+  | { type: "schedule" }
+  | { type: "social" }
+  | { type: "tidiness" }
+  | { type: "zone" }
+  | { type: "budget" }
+  | { type: "smoking" }
+  | { type: "pets" };
+
 export type CompatibilityResult = {
   compatible: boolean; // pasa los filtros duros en ambos sentidos
   score: number; // 0-100, solo significativo si compatible
+  reasons: MatchReason[]; // en orden de importancia
 };
+
+/** Razones que se cumplen entre dos perfiles, en orden de importancia. */
+function reasonsFor(a: MatchProfile, b: MatchProfile): MatchReason[] {
+  const reasons: MatchReason[] = [];
+  const shared = a.interests.filter((i) => b.interests.includes(i));
+  if (shared.length > 0) reasons.push({ type: "interests", shared });
+  if (a.schedule === b.schedule && a.schedule !== "flexible")
+    reasons.push({ type: "schedule" });
+  if (a.socialStyle === b.socialStyle) reasons.push({ type: "social" });
+  if (Math.abs(a.tidiness - b.tidiness) <= 1)
+    reasons.push({ type: "tidiness" });
+  if (a.zone === b.zone) reasons.push({ type: "zone" });
+  if (budgetScore(a, b) >= 0.7) reasons.push({ type: "budget" });
+  if (a.smoking === "no" && b.smoking === "no")
+    reasons.push({ type: "smoking" });
+  if (a.pets === b.pets) reasons.push({ type: "pets" });
+  return reasons;
+}
 
 const MAX_MOVE_IN_GAP_DAYS = 31;
 const DAY_MS = 86_400_000;
@@ -149,7 +179,7 @@ export function compareProfiles(
     passesHardFilters(b, a) &&
     smokingCompatible(a, b);
 
-  if (!compatible) return { compatible: false, score: 0 };
+  if (!compatible) return { compatible: false, score: 0, reasons: [] };
 
   const weighted =
     scheduleScore(a, b) * WEIGHTS.schedule +
@@ -161,5 +191,9 @@ export function compareProfiles(
     smokingScore(a, b) * WEIGHTS.smoking +
     petsScore(a, b) * WEIGHTS.pets;
 
-  return { compatible: true, score: Math.round(weighted) };
+  return {
+    compatible: true,
+    score: Math.round(weighted),
+    reasons: reasonsFor(a, b),
+  };
 }

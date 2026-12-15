@@ -151,9 +151,7 @@
     }
   },
   "app": {
-    "hello": "Hola, {name}",
-    "title": "Descubre",
-    "signOut": "Salir"
+    "title": "Descubre"
   },
   "onboarding": {
     "progress": "Pregunta {current} de {total}",
@@ -309,13 +307,118 @@
     "zoneLabel": "Zona: {zone}",
     "match": {
       "title": "¡Es un match!",
-      "description": "Tú y {name} os gustáis. Ya podéis hablar de vuestro piso.",
+      "description": "Tú y {name} habéis coincidido y podríais convivir juntos.",
       "close": "Seguir explorando"
     },
     "errors": {
       "swipe_failed": "No hemos podido guardar tu elección. Inténtalo de nuevo.",
       "swipe_invalid": "Esta acción no es válida.",
       "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión."
+    },
+    "whyTitle": "Por qué coincidís",
+    "reasons": {
+      "interests": "Os gusta: {items}",
+      "schedule": "Horarios parecidos",
+      "social": "Misma forma de convivir",
+      "tidiness": "Orden similar",
+      "zone": "Misma zona",
+      "budget": "Presupuesto compatible",
+      "smoking": "Ambos no fumáis",
+      "pets": "Misma postura con las mascotas"
     }
+  },
+  "appNav": {
+    "label": "Navegación principal",
+    "discover": "Descubre",
+    "matches": "Matches",
+    "profile": "Perfil",
+    "signOut": "Salir"
+  },
+  "matches": {
+    "title": "Tus matches",
+    "subtitle": "Personas con las que os habéis gustado mutuamente.",
+    "empty": "Todavía no tienes matches",
+    "emptyHint": "Sigue explorando: cuando os deis like mutuo, aparecerá aquí.",
+    "discover": "Seguir explorando",
+    "zone": "Zona: {zone}",
+    "since": "Match el {date}",
+    "anonymous": "Estudiante"
+  },
+  "profile": {
+    "title": "Tu perfil",
+    "photoTitle": "Foto de perfil",
+    "photoHint": "Así te verán tus compañeros compatibles.",
+    "photoSaved": "Foto actualizada.",
+    "blockedTitle": "Personas bloqueadas",
+    "blockedEmpty": "No has bloqueado a nadie.",
+    "anonymous": "Estudiante",
+    "answersTitle": "Tus respuestas",
+    "answersHint": "Cambia tu presupuesto, horarios o intereses cuando quieras. Tus matches y el feed se actualizan con ellos.",
+    "editAnswers": "Editar respuestas",
+    "answersPageHint": "Revisa tus respuestas. Al terminar volverás a tu perfil."
+  },
+  "safety": {
+    "menuLabel": "Opciones de {name}",
+    "report": "Reportar perfil",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "reportTitle": "Reportar a {name}",
+    "reportHint": "Tu reporte es confidencial. Lo revisaremos y no verá quién lo ha enviado.",
+    "reasonLabel": "¿Cuál es el motivo?",
+    "reasons": {
+      "photo": "La foto no es real o es inapropiada",
+      "fake": "Perfil falso o sospechoso",
+      "harassment": "Acoso o comportamiento inadecuado",
+      "other": "Otro motivo"
+    },
+    "detailsLabel": "Detalles (opcional)",
+    "alsoBlock": "Bloquear también a esta persona",
+    "cancel": "Cancelar",
+    "submit": "Enviar reporte",
+    "errors": {
+      "safety_failed": "No hemos podido completar la acción. Inténtalo de nuevo.",
+      "safety_invalid": "Esta acción no es válida.",
+      "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión."
+    }
+  },
+  "admin": {
+    "title": "Revisión de reportes",
+    "subtitle": "{count} personas con reportes abiertos",
+    "empty": "No hay reportes pendientes.",
+    "photoAlt": "Foto reportada",
+    "noPhoto": "Sin foto",
+    "unnamed": "Sin nombre",
+    "zone": "Zona: {zone}",
+    "reportCount": "{count} reporte(s)",
+    "reasons": {
+      "photo": "Foto no real o inapropiada",
+      "fake": "Perfil falso o sospechoso",
+      "harassment": "Acoso o comportamiento inadecuado",
+      "other": "Otro motivo"
+    },
+    "removePhoto": "Retirar foto",
+    "dismiss": "Descartar reportes",
+    "confirmRemove": "¿Retirar la foto de esta persona? Tendrá que subir una nueva para volver a la app.",
+    "errors": {
+      "forbidden": "No tienes permisos de administrador.",
+      "admin_failed": "No se ha podido completar la acción.",
+      "admin_invalid": "Acción no válida."
+    },
+    "metrics": {
+      "users": "Usuarios",
+      "onboarded": "Cuestionario completado",
+      "withPhoto": "Con foto",
+      "likes": "Likes",
+      "matches": "Matches",
+      "openReports": "Reportes abiertos"
+    }
+  },
+  "filters": {
+    "zone": "Zona",
+    "anyZone": "Todas las zonas",
+    "minScore": "Compatibilidad mínima",
+    "anyScore": "Cualquiera",
+    "scoreOption": "{score}% o más",
+    "apply": "Aplicar"
   }
 }

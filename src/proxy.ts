@@ -9,7 +9,14 @@ const intlMiddleware = createIntlMiddleware(routing);
 // Rutas sin sesión (sin el prefijo de idioma).
 const PUBLIC_AUTH_PAGES = ["/login", "/register", "/forgot-password"];
 // Rutas que exigen sesión.
-const PROTECTED_PREFIXES = ["/app", "/onboarding", "/reset-password"];
+const PROTECTED_PREFIXES = [
+  "/app",
+  "/matches",
+  "/profile",
+  "/onboarding",
+  "/reset-password",
+  "/admin",
+];
 
 function stripLocale(pathname: string) {
   const match = pathname.match(/^\/([a-z]{2})(\/.*)?$/);

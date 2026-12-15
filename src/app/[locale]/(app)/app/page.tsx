@@ -2,26 +2,34 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { signOutAction } from "@/features/auth/actions";
 import { getFeed } from "@/features/matching/feed";
+import { parseFeedFilters } from "@/features/matching/filter-options";
+import { FeedFilters } from "@/features/matching/components/feed-filters";
 import { SwipeDeck } from "@/features/matching/components/swipe-deck";
 import { createClient } from "@/lib/supabase/server";
-import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/routing";
 
 export default function AppPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ zone?: string; minScore?: string }>;
 }) {
   return (
     <Suspense fallback={null}>
-      <AppContent params={params} />
+      <AppContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function AppContent({ params }: { params: Promise<{ locale: string }> }) {
+async function AppContent({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ zone?: string; minScore?: string }>;
+}) {
   await connection(); // Depende de la sesión: se renderiza en cada petición.
   const { locale } = await params;
   setRequestLocale(locale as Locale);
@@ -43,33 +51,14 @@ async function AppContent({ params }: { params: Promise<{ locale: string }> }) {
     redirect({ href: "/onboarding", locale });
   }
 
-  const name =
-    (user?.user_metadata?.full_name as string | undefined) ?? user?.email ?? "";
-  const feed = (await getFeed()) ?? [];
+  const filters = parseFeedFilters(await searchParams);
+  const feed = (await getFeed(filters)) ?? [];
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col items-center gap-8 px-6 py-10">
-      <header className="flex w-full items-center justify-between">
-        <div>
-          <p className="text-muted-foreground text-sm">
-            {t("hello", { name })}
-          </p>
-          <h1 className="font-display text-2xl font-black">{t("title")}</h1>
-        </div>
-        <form action={signOutAction}>
-          <input type="hidden" name="locale" value={locale} />
-          <Button
-            type="submit"
-            variant="outline"
-            size="sm"
-            className="rounded-full"
-          >
-            {t("signOut")}
-          </Button>
-        </form>
-      </header>
-
-      <SwipeDeck items={feed} />
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-8 px-6 py-10">
+      <h1 className="font-display text-2xl font-black">{t("title")}</h1>
+      <FeedFilters zone={filters.zone} minScore={filters.minScore} />
+      <SwipeDeck key={JSON.stringify(filters)} items={feed} />
     </main>
   );
 }

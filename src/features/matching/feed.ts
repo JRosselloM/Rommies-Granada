@@ -1,7 +1,11 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { fromColumns } from "@/features/onboarding/schema";
-import { compareProfiles, type MatchProfile } from "./compatibility";
+import {
+  compareProfiles,
+  type MatchProfile,
+  type MatchReason,
+} from "./compatibility";
 
 export type FeedItem = {
   id: string;
@@ -10,13 +14,21 @@ export type FeedItem = {
   zone: string;
   interests: string[];
   photoUrl: string | null;
+  reasons: MatchReason[];
 };
 
 const FEED_SIZE = 20;
 const PHOTO_URL_TTL_SECONDS = 3600;
 
+export type FeedFilters = {
+  zone?: string;
+  minScore?: number;
+};
+
 /** Devuelve los perfiles compatibles con el usuario actual, ordenados por puntuación. */
-export async function getFeed(): Promise<FeedItem[] | null> {
+export async function getFeed(
+  filters: FeedFilters = {},
+): Promise<FeedItem[] | null> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -57,32 +69,38 @@ export async function getFeed(): Promise<FeedItem[] | null> {
         interests: candidate.interests,
         photoPath: (camel.photoPath as string | null) ?? null,
         compatible: result.compatible,
+        reasons: result.reasons,
       };
     },
   );
 
   const top = scored
     .filter((c) => c.compatible)
+    .filter((c) => !filters.zone || c.zone === filters.zone)
+    .filter((c) => c.score >= (filters.minScore ?? 0))
     .sort((a, b) => b.score - a.score)
     .slice(0, FEED_SIZE);
 
   // Enlaces temporales solo para las fotos que se muestran (no para los 200 candidatos).
   return Promise.all(
-    top.map(async ({ id, fullName, score, zone, interests, photoPath }) => {
-      const { data } = photoPath
-        ? await supabase.storage
-            .from("profile-photos")
-            .createSignedUrl(photoPath, PHOTO_URL_TTL_SECONDS)
-        : { data: null };
-      return {
-        id,
-        fullName,
-        score,
-        zone,
-        interests,
-        photoUrl: data?.signedUrl ?? null,
-      };
-    }),
+    top.map(
+      async ({ id, fullName, score, zone, interests, photoPath, reasons }) => {
+        const { data } = photoPath
+          ? await supabase.storage
+              .from("profile-photos")
+              .createSignedUrl(photoPath, PHOTO_URL_TTL_SECONDS)
+          : { data: null };
+        return {
+          id,
+          fullName,
+          score,
+          zone,
+          interests,
+          photoUrl: data?.signedUrl ?? null,
+          reasons,
+        };
+      },
+    ),
   );
 }
 
