@@ -1,4 +1,4 @@
-# Roomies Granada
+# RoomieMatch
 
 App piloto para que estudiantes de Granada conozcan a futuros compañeros de piso.
 Estilo "deslizar para conectar": cartas, like o pass, y match cuando hay interés mutuo.
@@ -103,7 +103,7 @@ y los emails pueden acabar en spam. Para desarrollo y el piloto, usa un SMTP pro
    | Campo        | Valor                                                                                                            |
    | ------------ | ---------------------------------------------------------------------------------------------------------------- |
    | Sender email | Dirección desde la que se envían los emails, de un dominio que controles (por ejemplo `no-reply@tu-dominio.com`) |
-   | Sender name  | `Roomies Granada`                                                                                                |
+   | Sender name  | `RoomieMatch`                                                                                                    |
    | Host         | Host de tu proveedor SMTP                                                                                        |
    | Port number  | `465` (SSL) o `587` (STARTTLS), según el proveedor                                                               |
    | Username     | Usuario SMTP que te da el proveedor                                                                              |
@@ -121,7 +121,7 @@ y los emails pueden acabar en spam. Para desarrollo y el piloto, usa un SMTP pro
   aplicación y tiene límites bajos de envío.
 
 **Comprobar que funciona:** registra una cuenta de prueba con un correo universitario. Debe llegar
-el email de confirmación con remitente _Roomies Granada_. Si no llega, revisa la pestaña
+el email de confirmación con remitente _RoomieMatch_. Si no llega, revisa la pestaña
 **Logs → Auth** del dashboard.
 
 ### 5. Configurar las URLs de redirección
@@ -212,3 +212,17 @@ delete from public.admins where user_id = '<UID>';
 
 En el panel puedes **retirar una foto** (la borra del bucket y la persona tendrá que subir otra
 para volver a la app) o **descartar los reportes** abiertos contra una persona.
+
+## Propietarios y pisos
+
+Al registrarse, cada persona elige **Estudiante** o **Propietario**. El rol se guarda en los metadatos de la cuenta
+(`user_metadata.role`) y lo comprueban las políticas de la base de datos con `public.is_owner()`.
+
+- **Estudiante**: ve el feed de compañeros y la sección **Pisos** con los pisos publicados. La dirección exacta no se muestra.
+- **Propietario**: en **Mis pisos** publica un piso en 5 pasos (ubicación y precio, habitaciones y baños, zonas comunes,
+  condiciones y fotos). Publicar exige completar todos los pasos y al menos una foto.
+
+Para crear un propietario de prueba, regístrate en la app eligiendo **Propietario**, o crea el usuario en
+**Authentication → Users** con el metadato `{"role": "owner"}`.
+
+Migración: `supabase/migrations/20261215000000_listings.sql` (ejecutar después de `…000700_admin_metrics.sql`).

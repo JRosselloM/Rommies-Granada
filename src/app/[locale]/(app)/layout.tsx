@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { signOutAction } from "@/features/auth/actions";
@@ -24,7 +25,17 @@ export default async function AppLayout({
           aria-label={t("label")}
           className="mx-auto flex h-16 max-w-xl items-center justify-between gap-4 px-6"
         >
-          <Link href="/app" className="font-display text-lg font-black">
+          <Link
+            href="/app"
+            className="font-display flex items-center gap-2 text-lg font-black"
+          >
+            <Image
+              src="/logo.png"
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 rounded-lg"
+            />
             {tc("appName")}
           </Link>
           <ul className="flex items-center gap-1 text-sm">
@@ -34,6 +45,14 @@ export default async function AppLayout({
                 className="hover:bg-muted rounded-full px-3 py-2 transition-colors"
               >
                 {t("discover")}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/pisos"
+                className="hover:bg-muted rounded-full px-3 py-2 transition-colors"
+              >
+                {t("pisos")}
               </Link>
             </li>
             <li>

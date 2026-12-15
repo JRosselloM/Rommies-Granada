@@ -41,6 +41,7 @@ export async function registerAction(
 ): Promise<AuthFormState> {
   const locale = getLocaleFrom(formData);
   const parsed = registerSchema.safeParse({
+    role: formData.get("role"),
     name: formData.get("name"),
     email: formData.get("email"),
     password: formData.get("password"),
@@ -53,7 +54,8 @@ export async function registerAction(
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      data: { full_name: parsed.data.name },
+      // El rol va en el token de sesión: las políticas de pisos lo comprueban con is_owner().
+      data: { full_name: parsed.data.name, role: parsed.data.role },
       emailRedirectTo: `${siteUrl}/${locale}/auth/callback?next=/app`,
     },
   });

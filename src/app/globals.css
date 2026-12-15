@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 
 /*
- * Tema de Roomies Granada. Por defecto, oscuro. Con la clase "light" en <html>,
+ * Tema de RoomieMatch. Por defecto, oscuro. Con la clase "light" en <html>,
  * se usa el modo claro. Los componentes solo usan tokens semánticos.
  */
 :root {

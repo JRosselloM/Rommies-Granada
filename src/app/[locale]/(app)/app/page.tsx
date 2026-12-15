@@ -41,6 +41,10 @@ async function AppContent({
   } = await supabase.auth.getUser();
   if (!user) redirect({ href: "/login", locale });
 
+  // Los propietarios no tienen feed: van a su zona de pisos.
+  const { data: isOwner } = await supabase.rpc("is_owner");
+  if (isOwner === true) redirect({ href: "/owner", locale });
+
   // Sin cuestionario completado o sin foto, primero toca el onboarding.
   const { data: profile } = await supabase
     .from("profiles")

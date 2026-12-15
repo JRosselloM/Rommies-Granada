@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
@@ -50,11 +51,20 @@ async function AdminContent({
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-10">
-      <header>
-        <h1 className="font-display text-2xl font-black">{t("title")}</h1>
-        <p className="text-muted-foreground mt-1 text-sm">
-          {t("subtitle", { count: groups.length })}
-        </p>
+      <header className="flex items-center gap-3">
+        <Image
+          src="/logo.png"
+          alt=""
+          width={36}
+          height={36}
+          className="size-9 rounded-xl"
+        />
+        <div>
+          <h1 className="font-display text-2xl font-black">{t("title")}</h1>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {t("subtitle", { count: groups.length })}
+          </p>
+        </div>
       </header>
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
